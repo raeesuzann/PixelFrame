@@ -1,0 +1,112 @@
+:root {
+  --ruler-num-c: #4d32c7;
+  --ruler-num-fz: 10px;
+  --ruler-num-pi: 0.75ch;
+  --ruler-unit: 1mm;
+  --ruler-x: 1;
+  --ruler-y: 1;
+
+  --ruler-small-color: #cc4040;
+  --ruler-small-width: 1px;
+  --ruler-small-height: 8px;
+  --ruler-small-space: 2;
+
+  --ruler-big-color: #cc4040;
+  --ruler-big-width: 1px;
+  --ruler-big-height: 24px;
+  --ruler-big-space: 10;
+}
+
+.ruler-container {
+  position: relative;
+  background-image: linear-gradient(
+      90deg,
+      var(--ruler-small-color) 0 var(--ruler-small-width),
+      transparent 0
+    ),
+    linear-gradient(
+      90deg,
+      var(--ruler-big-color) 0 var(--ruler-big-width),
+      transparent 0
+    ),
+    linear-gradient(
+      0deg,
+      var(--ruler-small-color) 0 var(--ruler-small-width),
+      transparent 0
+    ),
+    linear-gradient(
+      0deg,
+      var(--ruler-big-color) 0 var(--ruler-big-width),
+      transparent 0
+    );
+  background-position: 0 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-size: calc(
+        var(--ruler-unit) * var(--ruler-small-space) * var(--ruler-x)
+      )
+      var(--ruler-small-height),
+    calc(var(--ruler-unit) * var(--ruler-big-space) * var(--ruler-x))
+      var(--ruler-big-height),
+    var(--ruler-small-height)
+      calc(var(--ruler-unit) * var(--ruler-small-space) * var(--ruler-y)),
+    var(--ruler-big-height)
+      calc(var(--ruler-unit) * var(--ruler-big-space) * var(--ruler-y));
+}
+
+/* Ruler Numbers */
+.ruler-x,
+.ruler-y {
+  color: var(--ruler-num-c);
+  counter-reset: d -10;
+  display: flex;
+  font-size: var(--ruler-num-fz);
+  line-height: 1;
+  list-style: none;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+}
+
+.ruler-x {
+  height: var(--ruler-big-height);
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--ruler-unit) * var(--ruler-big-space));
+  opacity: var(--ruler-x);
+  width: 100%;
+}
+
+.ruler-y {
+  flex-direction: column;
+  height: 100%;
+  inset-block-start: calc(var(--ruler-unit) * var(--ruler-big-space));
+  inset-inline-start: 0;
+  opacity: var(--ruler-y);
+  width: var(--ruler-big-height);
+}
+
+.ruler-x li {
+  align-self: flex-end;
+}
+
+.ruler-x li,
+.ruler-y li {
+  counter-increment: d var(--ruler-big-space);
+  flex: 0 0 calc(var(--ruler-unit) * var(--ruler-big-space));
+}
+
+.ruler-x li::after {
+  content: counter(d) "";
+  line-height: 1;
+  padding-inline-start: var(--ruler-num-pi);
+}
+
+.ruler-y li::after {
+  content: counter(d) "";
+  display: block;
+  padding-inline-end: var(--ruler-num-pi);
+  transform: rotate(-90deg) translateY(-13px);
+  transform-origin: 100% 0%;
+  text-align: end;
+  width: 100%;
+}
